@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "A",
+    "text": "",
+    "html": "<a href=\"/\">\n            <img width=\"158px\" height=\"40px\" src=\"https://static-assets-web.flixcart.com/batman-returns/batman-returns/s/images/fkheaderlogo-025be3.svg\" alt=\"Flipkart logo\">\n        </a>"
+  },
+  {
+    "tag": "A",
+    "text": "Cart",
+    "html": "<a class=\"cartContainer\" href=\"/viewcart?exploreMode=TRUE&amp;preference=FLIPKART\">\n            <img width=\"24px\" height=\"24px\" src=\"https://static-assets-web.flixcart.com/batman-returns/batman-returns/s/images/header_cart-eed150.svg\" alt=\"cart icon\">\n            <span class=\"cartText\">Cart</span>\n        </a>"
+  }
+]

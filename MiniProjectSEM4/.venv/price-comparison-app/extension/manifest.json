@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "SmartOrderPro",
+  "version": "1.0.0",
+  "description": "Compare prices across Amazon, Flipkart, Croma & Reliance Digital. Uses your IP to fetch data.",
+  "permissions": ["storage", "tabs", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://www.amazon.in/*",
+    "https://www.flipkart.com/*",
+    "https://www.croma.com/*",
+    "https://www.reliancedigital.in/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "action": {
+    "default_title": "SmartOrderPro",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.in/s*",
+        "https://www.flipkart.com/search*",
+        "https://www.croma.com/search*",
+        "https://www.croma.com/searchB*",
+        "https://www.reliancedigital.in/search*",
+        "https://www.reliancedigital.in/products*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  }
+}

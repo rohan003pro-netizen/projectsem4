@@ -1,0 +1,6 @@
+2026/04/09-22:17:07.206 4020 Reusing MANIFEST C:\Users\Jeyant Barnam\Desktop\MiniProjectSEM4\.venv\price-comparison-app\browser_data\Default\IndexedDB\https_www.flipkart.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/04/09-22:17:07.207 4020 Recovering log #58
+2026/04/09-22:17:07.215 4020 Reusing old log C:\Users\Jeyant Barnam\Desktop\MiniProjectSEM4\.venv\price-comparison-app\browser_data\Default\IndexedDB\https_www.flipkart.com_0.indexeddb.leveldb/000058.log 
+2026/04/09-22:17:18.458 5798 Level-0 table #66: started
+2026/04/09-22:17:18.480 5798 Level-0 table #66: 2810312 bytes OK
+2026/04/09-22:17:18.482 5798 Delete type=0 #58

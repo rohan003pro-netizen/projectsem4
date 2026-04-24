@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electronics Price Comparison</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="logo"><span class="logo-icon">⚡</span> Price Compare</h1>
+      <p class="tagline">Search once — compare prices across Amazon, Flipkart, Croma & Reliance Digital</p>
+      <form class="search-form" id="searchForm">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="e.g. iPhone 15, Samsung Galaxy, Sony headphones..." autocomplete="off" />
+          <button type="submit" id="searchBtn">
+            <span class="btn-text">Search</span>
+            <span class="btn-loader"></span>
+          </button>
+        </div>
+      </form>
+    </header>
+
+    <main class="main">
+      <div class="status" id="status"></div>
+      <div class="results-info hidden" id="resultsInfo"></div>
+
+      <div class="results-shell hidden" id="resultsShell">
+        <aside class="filters-sidebar" id="filtersSidebar" aria-label="Filters">
+          <h2 class="filters-heading">Filters</h2>
+
+          <section class="filter-block">
+            <h3 class="filter-block-title">Price Range</h3>
+            <div class="price-inputs">
+              <label class="sr-only" for="filterMinPrice">Min Price</label>
+              <input type="number" id="filterMinPrice" class="filter-input" placeholder="Min Price" min="0" step="1" />
+              <label class="sr-only" for="filterMaxPrice">Max Price</label>
+              <input type="number" id="filterMaxPrice" class="filter-input" placeholder="Max Price" min="0" step="1" />
+            </div>
+            <p class="price-range-summary" id="priceRangeSummary"></p>
+          </section>
+
+          <section class="filter-block">
+            <h3 class="filter-block-title">Stores</h3>
+            <div class="filter-scroll platform-list" id="platformList"></div>
+          </section>
+
+          <section class="filter-block">
+            <h3 class="filter-block-title">Brands</h3>
+            <div class="brand-search-wrap">
+              <span class="brand-search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="brandSearch" class="filter-input brand-search" placeholder="Search brands" autocomplete="off" />
+            </div>
+            <div class="filter-scroll brand-list" id="brandList"></div>
+          </section>
+
+          <section class="filter-block">
+            <h3 class="filter-block-title">Categories</h3>
+            <div class="filter-scroll category-list" id="categoryList"></div>
+          </section>
+        </aside>
+
+        <div class="results-column">
+          <div class="sort-row">
+            <label class="sort-label" for="sortSelect">Sort by:</label>
+            <div class="sort-select-wrap">
+              <select id="sortSelect" class="sort-select">
+                <option value="popularity">Popularity</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A–Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="results-grid" id="resultsGrid"></div>
+        </div>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <p>Enter a product name above and click Search</p>
+        <p class="hint">Results appear here when done — use Sort by and Filters to refine the list.</p>
+      </div>
+    </main>
+
+    <footer class="footer">Amazon, Flipkart, Croma, Reliance Digital — fetched with your IP</footer>
+  </div>
+  <script src="/static/compare-results.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

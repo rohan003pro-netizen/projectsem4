@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartOrderPro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <h1 class="logo"><span class="logo-icon">⚡</span> SmartOrderPro</h1>
+      <p class="tagline">Search across Amazon, Flipkart &amp; Croma</p>
+    </header>
+
+    <form class="search-section" id="searchForm">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="e.g. iPhone 17, Samsung Galaxy..." class="search-input" autocomplete="off" />
+        <button type="submit" id="searchBtn" class="btn btn-primary">
+          <span class="btn-text">Search</span>
+          <span class="btn-loader"></span>
+        </button>
+      </div>
+    </form>
+
+    <p class="open-full-row">
+      <button type="button" class="link-btn" id="openFullPage" title="Opens the full comparison page in a new tab">Open full page</button>
+    </p>
+
+    <div class="products-container" id="productsContainer">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <p>Enter a product name and click Search</p>
+        <p class="hint">Results stream in from Amazon, Flipkart & Croma. Use Sort by and Filters below to refine.</p>
+      </div>
+
+      <div class="loading-panel hidden" id="loadingPanel">
+        <div class="loading-bar-wrap">
+          <div class="loading-bar" id="loadingBar"></div>
+        </div>
+        <div class="platform-status" id="platformStatus">
+          <span class="plat-pill" id="plt-amazon">🔍 Amazon</span>
+          <span class="plat-pill" id="plt-flipkart">🔍 Flipkart</span>
+          <span class="plat-pill" id="plt-croma">🔍 Croma</span>
+        </div>
+        <p class="loading-hint" id="loadingHint">Opening sites… results appear below as data arrives (~30s)</p>
+      </div>
+
+      <div class="results-wrap hidden" id="resultsWrap">
+        <div class="results-info-line" id="resultsInfo"></div>
+        <div class="results-shell" id="resultsShell">
+          <aside class="filters-sidebar" id="filtersSidebar" aria-label="Filters">
+            <h2 class="filters-heading">Filters</h2>
+
+            <section class="filter-block">
+              <h3 class="filter-block-title">Price Range</h3>
+              <div class="price-inputs">
+                <label class="sr-only" for="filterMinPrice">Min Price</label>
+                <input type="number" id="filterMinPrice" class="filter-input" placeholder="Min" min="0" step="1" />
+                <label class="sr-only" for="filterMaxPrice">Max Price</label>
+                <input type="number" id="filterMaxPrice" class="filter-input" placeholder="Max" min="0" step="1" />
+              </div>
+              <p class="price-range-summary" id="priceRangeSummary"></p>
+            </section>
+
+            <section class="filter-block">
+              <h3 class="filter-block-title">Brands</h3>
+              <div class="brand-search-wrap">
+                <span class="brand-search-icon" aria-hidden="true">🔍</span>
+                <input type="search" id="brandSearch" class="filter-input brand-search" placeholder="Search brands" autocomplete="off" />
+              </div>
+              <div class="filter-scroll brand-list" id="brandList"></div>
+            </section>
+
+            <section class="filter-block">
+              <h3 class="filter-block-title">Categories</h3>
+              <div class="filter-scroll category-list" id="categoryList"></div>
+            </section>
+          </aside>
+
+          <div class="results-column">
+            <div class="sort-row">
+              <label class="sort-label" for="sortSelect">Sort by:</label>
+              <div class="sort-select-wrap">
+                <select id="sortSelect" class="sort-select">
+                  <option value="popularity">Popularity</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="name-asc">Name: A–Z</option>
+                </select>
+              </div>
+            </div>
+            <div class="results-grid" id="resultsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Amazon, Flipkart, Croma — fetched with your IP
+    </footer>
+  </div>
+  <script src="../lib/compare-results.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
